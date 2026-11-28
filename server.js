@@ -3,16 +3,35 @@ const fs = require('fs');
 const path = require('path');
 
 const app = express();
+const PORT = process.env.PORT || 3000;
 
-const PORT = 3000;
+/* ==========================
+   STATIC FILES
+========================== */
 
-app.use(express.static(path.join(__dirname)));
+app.use(
+    express.static(
+        path.join(__dirname, 'public')
+    )
+);
+
+/* ==========================
+   HOME PAGE
+========================== */
 
 app.get('/', (req, res) => {
     res.sendFile(
-        path.join(__dirname, 'index.html')
+        path.join(
+            __dirname,
+            'public',
+            'index.html'
+        )
     );
 });
+
+/* ==========================
+   FANART API
+========================== */
 
 app.get('/api/fanarts', (req, res) => {
 
@@ -20,11 +39,13 @@ app.get('/api/fanarts', (req, res) => {
 
         const folder = path.join(
             __dirname,
+            'public',
             'assets',
             'fanart_section'
         );
 
-        const files = fs.readdirSync(folder);
+        const files =
+            fs.readdirSync(folder);
 
         const fanarts = files
             .filter(file =>
@@ -50,23 +71,18 @@ app.get('/api/fanarts', (req, res) => {
                     (parts[2] || '')
                         .split('+');
 
-                const artists = artistNames.map(
-                    (name, index) => ({
-
-                        name: '@' + name,
-
-                        link:
-                            `https://${domain}/${usernames[index] || ''}`
-
-                    })
-                );
+                const artists =
+                    artistNames.map(
+                        (name, index) => ({
+                            name: '@' + name,
+                            link:
+                                `https://${domain}/${usernames[index] || ''}`
+                        })
+                    );
 
                 return {
-
                     file,
-
                     artists
-
                 };
 
             });
@@ -81,17 +97,22 @@ app.get('/api/fanarts', (req, res) => {
         );
 
         res.status(500).json({
-            error: 'Failed to load fanarts.'
+            error:
+                'Failed to load fanarts.'
         });
 
     }
 
 });
 
+/* ==========================
+   START SERVER
+========================== */
+
 app.listen(PORT, () => {
 
     console.log(
-        `Server running at http://localhost:${PORT}`
+        `Server running on port ${PORT}`
     );
 
 });
