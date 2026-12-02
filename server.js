@@ -5,90 +5,90 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-/* ==========================
-   STATIC FILES
-========================== */
-
-app.use(
-    express.static(
-        path.join(
-            __dirname,
-            'public'
-        )
-    )
+const publicFolder = path.join(
+    __dirname,
+    'public'
 );
 
-/* ==========================
+const fanartFolder = path.join(
+    publicFolder,
+    'assets',
+    'fanart_section'
+);
+
+/* ==========================================
+   STATIC FILES
+========================================== */
+
+app.use(
+    express.static(publicFolder)
+);
+
+/* ==========================================
    HOME PAGE
-========================== */
+========================================== */
 
 app.get('/', (req, res) => {
 
     res.sendFile(
         path.join(
-            __dirname,
-            'public',
+            publicFolder,
             'index.html'
         )
     );
 
 });
 
-/* ==========================
+/* ==========================================
    FANART API
-========================== */
+========================================== */
 
 app.get('/api/fanarts', (req, res) => {
 
     try {
 
-        const folder = path.join(
-            __dirname,
-            'public',
-            'assets',
-            'fanart_section'
-        );
+        const fanarts = fs
 
-        const files =
-            fs.readdirSync(folder);
+            .readdirSync(fanartFolder)
 
-        const fanarts = files
             .filter(file =>
-                file.toLowerCase()
+                file
+                    .toLowerCase()
                     .endsWith('.png')
             )
+
             .map(file => {
 
-                const name =
-                    file.replace(
-                        '.png',
-                        ''
-                    );
+                const baseName =
+                    path.parse(file).name;
 
-                const parts =
-                    name.replace(
-                        'fanart_',
-                        ''
-                    )
-                    .split('--');
+                const [
+                    artistSection = '',
+                    domain = '',
+                    usernameSection = ''
+                ] =
+                    baseName
+                        .replace(
+                            'fanart_',
+                            ''
+                        )
+                        .split('--');
 
                 const artistNames =
-                    (parts[0] || '')
-                    .split('+');
-
-                const domain =
-                    parts[1] || '';
+                    artistSection.split('+');
 
                 const usernames =
-                    (parts[2] || '')
-                    .split('+');
+                    usernameSection.split('+');
 
                 const artists =
                     artistNames.map(
-                        (name, index) => ({
+                        (
+                            name,
+                            index
+                        ) => ({
 
                             name:
-                                '@' + name,
+                                `@${name}`,
 
                             link:
                                 `https://${domain}/${usernames[index] || ''}`
@@ -96,21 +96,45 @@ app.get('/api/fanarts', (req, res) => {
                         })
                     );
 
+                const descriptionPath =
+                    path.join(
+                        fanartFolder,
+                        `${baseName}.txt`
+                    );
+
+                let description = '';
+
+                if (
+                    fs.existsSync(
+                        descriptionPath
+                    )
+                ) {
+
+                    description =
+                        fs
+                            .readFileSync(
+                                descriptionPath,
+                                'utf8'
+                            )
+                            .trim();
+
+                }
+
                 return {
 
                     file,
-                    artists
+
+                    artists,
+
+                    description
 
                 };
 
             });
 
-        res.json(
-            fanarts
-        );
+        res.json(fanarts);
 
-    }
-    catch (error) {
+    } catch (error) {
 
         console.error(
             'Fanart API Error:',
@@ -118,24 +142,25 @@ app.get('/api/fanarts', (req, res) => {
         );
 
         res.status(500).json({
-
             error:
                 'Failed to load fanarts.'
-
         });
 
     }
 
 });
 
-/* ==========================
+/* ==========================================
    START SERVER
-========================== */
+========================================== */
 
-app.listen(PORT, () => {
+app.listen(
+    PORT,
+    () => {
 
-    console.log(
-        `Server running on port ${PORT}`
-    );
+        console.log(
+            `Server running on http://localhost:${PORT}`
+        );
 
-});
+    }
+);

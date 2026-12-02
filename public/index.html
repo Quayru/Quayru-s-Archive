@@ -10,7 +10,7 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Site Layout</title>
+    <title>Quayru's Archive</title>
 
     <link
         rel="stylesheet"
@@ -23,219 +23,576 @@
 
 <main class="site-container">
 
-    <!-- HEADER SPACE -->
-
-    <div class="header-spacer"></div>
-
-    <!-- FANART -->
-
-    <section class="hero-slider">
-
-        <button class="fanart-close">
-            ✕
-        </button>
-
-        <img
-            class="page-fade"
-            src="assets/top_page_fade.png"
-            alt=""
-        >
-
-        <div class="fanart-credit">
-
-            <span class="credit-label">
-                Fanart by
-            </span>
-
-            <span class="fanart-artist"></span>
-
-        </div>
-
-        <div class="slider-dots"></div>
-
-    </section>
-
-    <!-- MAIN CONTENT -->
-
     <div class="content-layout">
+
+        <!-- ==========================================
+             NAVIGATION
+        =========================================== -->
 
         <div class="navigation-column">
 
-          <!-- EXPANDED MENU -->
-          <div class="expanded-menu">
+            <!-- WELCOME -->
 
-              <button class="expanded-arrow" type="button">
-                  >
-              </button>
+            <a
+                href="#welcome"
+                class="nav-tab active"
+                data-page="welcome"
+            >
 
-              <a href="#" class="menu-home">
-                  <span>Home</span>
-              </a>
+                <svg
+                    class="nav-outline"
+                    viewBox="0 0 94 528"
+                    preserveAspectRatio="none"
+                >
 
-              <button class="project-toggle" type="button">
-                  <span>Projects</span>
-                  <span class="project-expand">+</span>
-              </button>
+                    <defs>
 
-              <div class="project-links">
-                  <a href="#">Mods</a>
-                  <a href="#">Graphics</a>
-                  <a href="#">Content</a>
-              </div>
+                        <linearGradient
+                            id="outlineFade"
+                            x1="0%"
+                            y1="0%"
+                            x2="100%"
+                            y2="0%"
+                        >
 
-              <a href="#">3D Models</a>
-              <a href="#">Photography</a>
+                            <stop
+                                offset="0%"
+                                stop-color="#534761"
+                                stop-opacity="1"
+                            />
 
-              <div class="menu-section-header">
-                  <div class="menu-divider"></div>
-                  <div class="section-title">CONTENT</div>
-              </div>
+                            <stop
+                                offset="35%"
+                                stop-color="#534761"
+                                stop-opacity=".35"
+                            />
 
-              <a href="#">Blogs</a>
-              <a href="#">Writing</a>
-              <a href="#">Newsletter</a>
+                            <stop
+                                offset="90%"
+                                stop-color="#534761"
+                                stop-opacity="0"
+                            />
 
-              <div class="menu-section-header">
-                  <div class="menu-divider"></div>
-                  <div class="section-title">COMING SOON</div>
-              </div>
+                        </linearGradient>
 
-              <a href="#">Shop ✦</a>
-              <a href="#">+ More</a>
+                    </defs>
 
-              <div class="menu-section-header">
-                  <div class="menu-divider"></div>
-                  <div class="section-title">SOCIALS</div>
-              </div>
+                    <path d="M22 75 L82 25 L82 503 L22 457 Z"/>
 
-              <div class="expanded-socials">
+                </svg>
 
-                  <a href="#">
-                      <img src="assets/socials/twitch.png" alt="Twitch">
-                  </a>
+                <div class="nav-icon">
 
-                  <a href="#">
-                      <img src="assets/socials/x.png" alt="X">
-                  </a>
-
-                  <a href="#">
-                      <img src="assets/socials/instagram.png" alt="Instagram">
-                  </a>
-
-                  <a href="#">
-                      <img src="assets/socials/discord.png" alt="Discord">
-                  </a>
-
-                  <a href="#">
-                      <img src="assets/socials/youtube.png" alt="YouTube">
-                  </a>
-
-                  <a href="#">
-                      <img src="assets/socials/kofi.png" alt="Ko-Fi">
-                  </a>
-
-                  <a href="#">
-                      <img src="assets/socials/modrinth.png" alt="Modrinth">
-                  </a>
-
-              </div>
-
-          </div>
-
-          <!-- NORMAL NAVIGATION -->
-          <nav class="navigation-dock">
-
-              <button class="nav-btn menu-btn">
-                  <span class="nav-symbol">☰</span>
-              </button>
-
-              <button class="nav-btn home-btn">
-                  <img
-                      id="home-icon"
-                      src="assets/navigation/icon_home.png"
-                      alt="Home"
-                  >
-              </button>
-
-              <button class="nav-btn social-btn">
-                  <img
-                      id="social-icon"
-                      src="assets/navigation/icon_socials.png"
-                      alt="Socials"
-                  >
-              </button>
-
-          </nav>
-
-          <!-- SOCIAL PANEL -->
-          <div class="social-panel">
-
-              <a href="#" class="social-link">
-                  <img src="assets/socials/discord.png" alt="Discord">
-              </a>
-
-              <a href="#" class="social-link">
-                  <img src="assets/socials/instagram.png" alt="Instagram">
-              </a>
-
-              <a href="#" class="social-link">
-                  <img src="assets/socials/twitch.png" alt="Twitch">
-              </a>
-
-              <a href="#" class="social-link">
-                  <img src="assets/socials/youtube.png" alt="YouTube">
-              </a>
-
-              <a href="#" class="social-link">
-                  <img src="assets/socials/kofi.png" alt="Ko-Fi">
-              </a>
-
-              <a href="#" class="social-link">
-                  <img src="assets/socials/modrinth.png" alt="Modrinth">
-              </a>
-
-              <a href="#" class="social-link">
-                  <img src="assets/socials/x.png" alt="X">
-              </a>
-
-          </div>
-
-            </div>
-
-        <!-- PAGE PANEL -->
-
-        <section class="page-panel">
-
-            <div class="page-top"></div>
-
-            <div class="page-middle">
-
-                <div class="page-content">
-
-                    <h1>Welcome</h1>
-
-                    <p>
-                        Main website content goes here.
-                    </p>
+                    <img
+                        src="assets/welcome_icon.png"
+                        alt="Welcome"
+                    >
 
                 </div>
 
-            </div>
+                <div class="nav-text">
+                    WELCOME
+                </div>
 
-            <div class="page-bottom"></div>
+            </a>
+
+            <!-- ABOUT -->
+
+            <a
+                href="#about"
+                class="nav-tab collapsed about-tab"
+                data-page="about"
+            >
+
+                <svg
+                    class="nav-outline"
+                    viewBox="0 0 94 528"
+                    preserveAspectRatio="none"
+                >
+
+                    <path d="M22 75 L82 25 L82 503 L22 457 Z"/>
+
+                </svg>
+
+                <div class="nav-icon">
+
+                    <img
+                        src="assets/about_icon.png"
+                        alt="About Me"
+                    >
+
+                </div>
+
+                <div class="nav-text">
+                    ABOUT
+                </div>
+
+            </a>
+
+            <!-- FAQ -->
+
+            <a
+                href="#faq"
+                class="nav-tab collapsed faq-tab"
+                data-page="faq"
+            >
+
+                <svg
+                    class="nav-outline"
+                    viewBox="0 0 94 528"
+                    preserveAspectRatio="none"
+                >
+
+                    <path d="M22 75 L82 25 L82 503 L22 457 Z"/>
+
+                </svg>
+
+                <div class="nav-icon">
+
+                    <img
+                        src="assets/faq_icon.png"
+                        alt="FAQ"
+                    >
+
+                </div>
+
+                <div class="nav-text">
+                    FAQ
+                </div>
+
+            </a>
+
+        </div>
+
+        <!-- ==========================================
+             PAGE PANEL
+        =========================================== -->
+
+        <section class="page-panel">
+
+            <!-- ==========================================
+                 WELCOME SCREEN
+            =========================================== -->
+
+            <section
+                id="welcome"
+                class="page-screen active"
+            >
+
+                <section class="hero-slider">
+
+                    <div class="fanart-credit">
+
+                        <h2>
+
+                            Fanart by
+
+                            <span class="fanart-artist">
+                            </span>
+
+                        </h2>
+
+                        <p class="fanart-description">
+                        </p>
+
+                    </div>
+
+                    <div class="slider-dots">
+                    </div>
+
+                </section>
+
+                <div class="page-divider">
+                </div>
+
+                <div class="scroll-region">
+
+                    <div class="scroll-track">
+
+                        <div class="scroll-thumb">
+                        </div>
+
+                    </div>
+
+                    <section class="page-content">
+
+                        <h1>
+                            Welcome to Quayru's Archive
+                        </h1>
+
+                        <p>
+                            Welcome to my personal archive and creative space.
+                        </p>
+
+                        <br><br>
+
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                            Suspendisse varius enim in eros elementum tristique.
+                            Duis cursus, mi quis viverra ornare.
+                        </p>
+
+                        <br><br>
+
+                        <p>
+                            Pellentesque habitant morbi tristique senectus et netus
+                            et malesuada fames ac turpis egestas.
+                        </p>
+
+                        <br><br>
+
+                        <p>
+                            Sed viverra ipsum nunc aliquet bibendum enim facilisis
+                            gravida neque convallis a.
+                        </p>
+
+                        <br><br>
+
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                            Suspendisse varius enim in eros elementum tristique.
+                            Duis cursus, mi quis viverra ornare.
+                        </p>
+
+                        <br><br>
+
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                            Suspendisse varius enim in eros elementum tristique.
+                            Duis cursus, mi quis viverra ornare.
+                        </p>
+
+                    </section>
+
+                    <div class="welcome-scroll-bottom-divider">
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ==========================================
+                 ABOUT SCREEN
+            =========================================== -->
+
+            <section
+                id="about"
+                class="page-screen"
+            >
+
+                <div class="page-divider">
+                </div>
+
+                <div class="scroll-region full-page">
+
+                    <div class="scroll-track">
+
+                        <div class="scroll-thumb">
+                        </div>
+
+                    </div>
+
+                    <section class="page-content">
+
+                        <h1>
+                            About Me
+                        </h1>
+
+                        <p>
+                            Add your profile information here.
+                        </p>
+
+                        <br><br>
+
+                        <p>
+                            Favourite games, hobbies, interests,
+                            inspirations and anything else you want
+                            visitors to know about you.
+                        </p>
+
+                        <br><br>
+
+                        <p>
+                            Lorem ipsum dolor sit amet,
+                            consectetur adipiscing elit.
+                            Nunc ut sem vitae risus tristique posuere.
+                        </p>
+
+                        <br><br>
+
+                        <p>
+                            Curabitur non nulla sit amet nisl tempus convallis quis ac lectus.
+                            Praesent sapien massa, convallis a pellentesque nec,
+                            egestas non nisi.
+                        </p>
+
+                        <br><br>
+
+                        <p>
+                            Vestibulum ac diam sit amet quam vehicula elementum sed sit amet dui.
+                            Nulla porttitor accumsan tincidunt.
+                        </p>
+
+                        <br><br>
+
+                        <p>
+                            Mauris blandit aliquet elit,
+                            eget tincidunt nibh pulvinar a.
+                        </p>
+
+                        <br><br>
+
+                        <p>
+                            Donec rutrum congue leo eget malesuada.
+                            Donec sollicitudin molestie malesuada.
+                        </p>
+
+                        <br><br>
+
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                            Suspendisse varius enim in eros elementum tristique.
+                            Duis cursus, mi quis viverra ornare.
+                        </p>
+
+                        <br><br>
+
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                            Suspendisse varius enim in eros elementum tristique.
+                            Duis cursus, mi quis viverra ornare.
+                        </p>
+
+                    </section>
+
+                    <div class="scroll-bottom-divider">
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ==========================================
+                 FAQ SCREEN
+            =========================================== -->
+
+            <section
+                id="faq"
+                class="page-screen"
+            >
+
+                <div class="page-divider">
+                </div>
+
+                <div class="scroll-region full-page">
+
+                    <div class="scroll-track">
+
+                        <div class="scroll-thumb">
+                        </div>
+
+                    </div>
+
+                    <section class="page-content">
+
+                        <h1>
+                            Frequently Asked Questions
+                        </h1>
+
+                        <div class="faq-item">
+
+                            <h3>
+                                What is this site?
+                            </h3>
+
+                            <p>
+                                Placeholder answer.
+                            </p>
+
+                        </div>
+
+                        <br><br>
+
+                        <div class="faq-item">
+
+                            <h3>
+                                What games do you play?
+                            </h3>
+
+                            <p>
+                                Placeholder answer.
+                            </p>
+
+                        </div>
+
+                        <br><br>
+
+                        <div class="faq-item">
+
+                            <h3>
+                                Can I contact you?
+                            </h3>
+
+                            <p>
+                                Placeholder answer.
+                            </p>
+
+                        </div>
+
+                        <br><br>
+
+                        <div class="faq-item">
+
+                            <h3>
+                                How often is the site updated?
+                            </h3>
+
+                            <p>
+                                Placeholder answer.
+                            </p>
+
+                        </div>
+
+                        <br><br>
+
+                        <div class="faq-item">
+
+                            <h3>
+                                What inspired this site?
+                            </h3>
+
+                            <p>
+                                Placeholder answer.
+                            </p>
+
+                        </div>
+
+                        <br><br>
+
+                        <div class="faq-item">
+
+                            <h3>
+                                Will more pages be added later?
+                            </h3>
+
+                            <p>
+                                Placeholder answer.
+                            </p>
+
+                        </div>
+
+                        <br><br>
+
+                        <div class="faq-item">
+
+                            <h3>
+                                Another Question?
+                            </h3>
+
+                            <p>
+                                Placeholder answer.
+                            </p>
+
+                        </div>
+
+                        <br><br>
+
+                        <div class="faq-item">
+
+                            <h3>
+                                Another Question?
+                            </h3>
+
+                            <p>
+                                Placeholder answer.
+                            </p>
+
+                        </div>
+
+                        <br><br>
+
+                        <div class="faq-item">
+
+                            <h3>
+                                Another Question?
+                            </h3>
+
+                            <p>
+                                Placeholder answer.
+                            </p>
+
+                        </div>
+
+                        <br><br>
+
+                        <div class="faq-item">
+
+                            <h3>
+                                Another Question?
+                            </h3>
+
+                            <p>
+                                Placeholder answer.
+                            </p>
+
+                        </div>
+
+                        <br><br>
+
+                        <div class="faq-item">
+
+                            <h3>
+                                Another Question?
+                            </h3>
+
+                            <p>
+                                Placeholder answer.
+                            </p>
+
+                        </div>
+
+                        <br><br>
+
+                        <div class="faq-item">
+
+                            <h3>
+                                Another Question?
+                            </h3>
+
+                            <p>
+                                Placeholder answer.
+                            </p>
+
+                        </div>
+
+                        <br><br>
+
+                        <div class="faq-item">
+
+                            <h3>
+                                Another Question?
+                            </h3>
+
+                            <p>
+                                Placeholder answer.
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                    <div class="scroll-bottom-divider">
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
 
         </section>
 
     </div>
-
-    <!-- FOOTER -->
-
-    <footer class="site-footer">
-
-        Copyright © 2026 |
-        Contact Information
-
-    </footer>
 
 </main>
 
